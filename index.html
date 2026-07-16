@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="description" content="个人 AI 工具库：天猫日报与桌面小桌宠。" />
+    <title>我的 AI 工具箱</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="我的 AI 工具箱首页">
+        <span class="brand-mark"><i data-lucide="sparkles"></i></span>
+        <span>我的 AI 工具箱</span>
+      </a>
+      <a class="header-link" href="#tools">工具库 <i data-lucide="arrow-down"></i></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-image" src="assets/hero-workspace.png" alt="数据报表与桌面工具工作台" />
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span></span> PERSONAL WORKSPACE</p>
+          <h1 id="hero-title">把日常工作，<br />变成顺手的工具。</h1>
+          <p class="hero-copy">这里收纳我正在使用和持续迭代的 AI 小工具。<br />数据、效率，还有一点陪伴感。</p>
+          <a class="hero-action" href="#tools">浏览工具 <i data-lucide="arrow-down-right"></i></a>
+        </div>
+        <div class="hero-note"><i data-lucide="lock-keyhole"></i> 仅链接访问 · 不收录</div>
+      </section>
+
+      <section id="tools" class="tools-section" aria-labelledby="tools-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow dark"><span></span> TOOL LIBRARY</p>
+            <h2 id="tools-title">现在可用的工具</h2>
+          </div>
+          <div class="filters" aria-label="工具分类">
+            <button class="filter is-active" type="button" data-filter="all">全部</button>
+            <button class="filter" type="button" data-filter="data">数据分析</button>
+            <button class="filter" type="button" data-filter="desktop">桌面工具</button>
+          </div>
+        </div>
+
+        <div class="tool-grid">
+          <article class="tool-card featured" data-category="data">
+            <div class="card-visual report-visual">
+              <div class="report-window">
+                <div class="window-bar"><span></span><span></span><span></span></div>
+                <div class="report-body">
+                  <div class="report-side"></div>
+                  <div class="report-main">
+                    <div class="report-top"><b></b><b></b><b></b></div>
+                    <div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="report-lines"><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+              </div>
+              <span class="visual-badge">AI 日报</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>数据分析</span><span>本地运行</span></div>
+              <h3>天猫 AI 日报</h3>
+              <p>把店铺经营数据整理成可读的日报，快速看见流量、成交与推广变化。</p>
+              <div class="card-footer">
+                <div class="card-actions">
+                  <a class="text-action" href="ai-report-dashboard.html">打开 AI 日报 <i data-lucide="arrow-up-right"></i></a>
+                  <a class="sub-action" href="ai-report.html">功能说明 <i data-lucide="info"></i></a>
+                </div>
+                <span class="version">持续迭代中</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="desktop">
+            <div class="card-visual pet-visual">
+              <div class="pet-glow"></div>
+              <div class="pet-screen">
+                <div class="pet-ear left"></div><div class="pet-ear right"></div>
+                <div class="pet-face"><span></span><span></span></div>
+                <div class="pet-body"></div>
+              </div>
+              <div class="pet-chip chip-one">1.8</div>
+              <div class="pet-chip chip-two"><i data-lucide="volume-2"></i></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>桌面工具</span><span>Windows</span></div>
+              <h3>桌面小桌宠</h3>
+              <p>一个安静待在桌面的陪伴小工具，支持时间提醒与报时声音。</p>
+              <div class="card-footer">
+                <div class="card-actions">
+                  <a class="download-action" href="https://github.com/gankshay/personal-tools-hub/releases/download/v1.8/desktop-pet-1.8-setup.exe">下载 1.8 <i data-lucide="download"></i></a>
+                  <a class="sub-action" href="desktop-pet.html">功能与更新 <i data-lucide="arrow-up-right"></i></a>
+                </div>
+                <span class="version">33 MB</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="notice">
+        <i data-lucide="shield-check"></i>
+        <p>工具仍在持续打磨。下载前请确认来源是本页面；经营数据类工具默认仅在本机处理。</p>
+      </section>
+    </main>
+
+    <footer>Made for better workdays</footer>
+
+    <dialog class="modal" id="report-modal" aria-labelledby="report-modal-title">
+      <div class="modal-head">
+        <div><p class="eyebrow dark"><span></span> LOCAL DATA TOOL</p><h2 id="report-modal-title">天猫 AI 日报</h2></div>
+        <button class="icon-button" type="button" data-modal-close aria-label="关闭说明"><i data-lucide="x"></i></button>
+      </div>
+      <p class="modal-intro">把生意参谋、推广等数据整理为每天可阅读的经营复盘，让重点变化更容易被看见。</p>
+      <div class="modal-points">
+        <div><i data-lucide="chart-no-axes-combined"></i><strong>经营概览</strong><span>汇总关键数据与趋势</span></div>
+        <div><i data-lucide="search-check"></i><strong>异常提示</strong><span>把值得关注的变化标出来</span></div>
+        <div><i data-lucide="laptop-minimal-check"></i><strong>本地处理</strong><span>不把店铺数据上传到网页</span></div>
+      </div>
+      <p class="modal-note">当前是我的本地工作流，暂不提供公开安装包。</p>
+    </dialog>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
