@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>密码本 · 我的 AI 工具箱</title>
+<style>
+*{box-sizing:border-box}body{margin:6vh auto;padding:0 18px;max-width:820px;background:#f5f8f8;color:#17212b;font:16px/1.6 system-ui}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:8px 0;font-size:34px}small,p,label{color:#526575}small{letter-spacing:2px}form,article{background:white;border:1px solid #dbe4e6;border-radius:20px;padding:22px;margin:14px 0}form{max-width:450px;margin:32px auto}input,button{font:inherit;border:1px solid #d3dee1;border-radius:11px;padding:10px 14px;background:white;color:inherit}input{width:100%;margin:4px 0 14px;min-width:0}button{cursor:pointer;font-size:14px}button:hover{background:#c6e8da}button.primary{background:#192e35;color:white}button:disabled{opacity:.5}nav input{flex:1;margin:0}.row{margin:10px 0}.row span,strong{flex:1;overflow-wrap:anywhere;white-space:pre-wrap}article p{overflow-wrap:anywhere;white-space:pre-wrap}#msg{background:#d8eee7;border-radius:12px;padding:10px 14px}#msg:empty{display:none}#gate button{width:100%} [hidden]{display:none!important}
+</style>
+<header><div><small>我的 AI 工具箱　/　个人工具</small><h1>密码本</h1></div><button id="lock" hidden>立即上锁</button></header>
+<p id="msg" role="status"></p>
+<form id="gate" autocomplete="off">
+<p>私有仓库　gankshay / personal-vault</p>
+<label>GitHub 精细授权令牌（仅在内存中使用）<input id="pass" type="password" required></label>
+<label>独立主密码<input id="master" type="password" minlength="12" required></label>
+<p>请使用仅限此仓库的读写令牌。首次使用会创建密码本。主密码至少 12 位，遗失后无法恢复。</p>
+<button class="primary">连接并解锁</button></form>
+<section id="panel" hidden>
+<nav><input id="search" placeholder="搜索平台或账号" aria-label="搜索平台或账号" autocomplete="off"><button id="add" class="primary">＋ 新增</button></nav>
+<div id="list"></div></section>
+<form id="editor" hidden autocomplete="off">
+<label>平台<input id="platform" required></label>
+<label>账号<input id="account" required></label>
+<label>密码<input id="secret" type="password" required></label>
+<label>密码格式要求（选填）<input id="rule" placeholder="例如 8～20 位，须含数字和大写字母"></label>
+<button class="primary">保存并同步</button> <button type="button" id="cancel">取消</button></form>
+<script src="vault.js"></script></html>
+
