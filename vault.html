@@ -4,15 +4,17 @@
 <title>密码本 · 我的 AI 工具箱</title>
 <style>
 *{box-sizing:border-box}body{margin:6vh auto;padding:0 18px;max-width:820px;background:#f5f8f8;color:#17212b;font:16px/1.6 system-ui}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:8px 0;font-size:34px}small,p,label{color:#526575}small{letter-spacing:2px}form,article{background:white;border:1px solid #dbe4e6;border-radius:20px;padding:22px;margin:14px 0}form{max-width:450px;margin:32px auto}input,button{font:inherit;border:1px solid #d3dee1;border-radius:11px;padding:10px 14px;background:white;color:inherit}input{width:100%;margin:4px 0 14px;min-width:0}button{cursor:pointer;font-size:14px}button:hover{background:#c6e8da}button.primary{background:#192e35;color:white}button:disabled{opacity:.5}nav input{flex:1;margin:0}.row{margin:10px 0}.row span,strong{flex:1;overflow-wrap:anywhere;white-space:pre-wrap}article p{overflow-wrap:anywhere;white-space:pre-wrap}#msg{background:#d8eee7;border-radius:12px;padding:10px 14px}#msg:empty{display:none}#gate button{width:100%} [hidden]{display:none!important}
-</style>
+body{background:linear-gradient(145deg,#e7f1fa,transparent 55%),#f5f8f8;min-height:90vh}form,article{box-shadow:0 10px 32px #243e5610}button.primary{background:#126b76}input[type=checkbox]{accent-color:#126b76}#risk{color:#9c391e}#gate h2{margin:0 0 18px}#gate p{font-size:14px}#gate button{margin-top:8px}input:focus{outline:2px solid #64b3b5}</style>
 <header><div><small>我的 AI 工具箱　/　个人工具</small><h1>密码本</h1></div><button id="lock" hidden>立即上锁</button></header>
 <p id="msg" role="status"></p>
 <form id="gate" autocomplete="off">
-<p>私有仓库　gankshay / personal-vault</p>
+<h2>解锁密码本</h2>
 <div id="connect"><label>GitHub 精细授权令牌<input id="pass" type="password" required></label>
-<label><input type="checkbox" style="width:auto" id="remember"> 在此浏览器加密保存令牌（仅限个人设备）</label></div>
+<label><input type="checkbox" style="width:auto" id="remember"> 记住令牌，每次输入主密码</label></div>
 <label>主密码<input id="master" type="password" minlength="10" required></label>
-<p>请使用仅限此仓库的读写令牌。首次使用会创建密码本。主密码至少 10 位，遗失后无法恢复。</p>
+<label><input id="trust" type="checkbox" style="width:auto"> 信任此浏览器，以后自动解锁</label>
+<p id="risk" hidden>任何能使用此浏览器配置的人都能查看和复制密码。请仅在本人独用的设备开启。</p>
+<p>主密码至少 10 位，请妥善保管。令牌仅授权 personal-vault 仓库读写。</p>
 <button class="primary">连接并解锁</button>
 <button type="button" id="forget" hidden>忘记此设备并重新输入令牌</button>
 <details style="margin-top:16px"><summary>修改已有主密码</summary>
@@ -29,5 +31,5 @@
 <label>密码<input id="secret" type="password" required></label>
 <label>密码格式要求（选填）<input id="rule" placeholder="例如 8～20 位，须含数字和大写字母"></label>
 <button class="primary">保存并同步</button> <button type="button" id="cancel">取消</button></form>
-<script src="vault.js?v=2"></script></html>
+<script src="vault.js?v=3"></script></html>
 

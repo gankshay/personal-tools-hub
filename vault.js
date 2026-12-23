@@ -6,9 +6,14 @@ const enc=new TextEncoder(), random=n=>crypto.getRandomValues(new Uint8Array(n))
 const base=a=>Array.from(a,x=>String.fromCharCode(x)).join('');
 const pack=a=>btoa(base(a)), unpack=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
 let token,key,salt,rev=0,items=[],index,busy=false,timer;
-function lock(){location.replace(location.pathname)}
+async function lock(){
+ if(trusted){
+ try{await deviceStore('delete');tabs?.postMessage('lock')}catch{say('无法取消信任，请清除此站点数据。');return}
+ }
+ location.replace(location.pathname)
+}
 $('lock').onclick=lock;
-function touch(){clearTimeout(timer);timer=setTimeout(lock,300000)}
+function touch(){clearTimeout(timer);timer=setTimeout(()=>{if(trusted){if(!cover.open)cover.showModal()}else lock()},300000)}
 for(const event of ['pointerdown','keydown'])document.addEventListener(event,touch);
 window.onpageshow=e=>{if(e.persisted)lock()};
 async function request(path,method='GET',data){
@@ -102,11 +107,13 @@ function unlock(change){
  await save(items);
  }
  let warning='';
- if(device&&change||!device&&$('remember').checked){
+ if($('trust').checked){
+ try{await trustBrowser();localStorage.removeItem(deviceId)}catch{warning='已同步，但未能保存信任设置。'}
+ }else if(device&&change||!device&&$('remember').checked){
  try{await rememberToken(change?next:password)}catch{warning='已同步，但浏览器未能保存新令牌。下次请重新输入令牌。'}
  }
  gate.reset();gate.hidden=true;$('lock').hidden=false;touch();show();
- return warning || (change?'主密码已更换':'已同步');
+ return warning || (trusted?'已信任此浏览器，下次自动解锁':change?'主密码已更换':'已同步');
  });
 }
 function show(){editor.reset();editor.hidden=true;panel.hidden=false;render()}
@@ -163,4 +170,57 @@ async function refresh(){
 }
 setInterval(refresh,60000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)list.replaceChildren();else if(!panel.hidden){render();refresh()}});
+
+let trusted=false;
+function deviceStore(action,value){
+ return new Promise((resolve,reject)=>{
+ const dbReq=indexedDB.open('tools-vault-trust',1);
+ dbReq.onupgradeneeded=()=>dbReq.result.createObjectStore('devices');
+ dbReq.onerror=()=>reject(dbReq.error);
+ dbReq.onsuccess=()=>{
+ const db=dbReq.result,tx=db.transaction('devices',action==='get'?'readonly':'readwrite');
+ const store=tx.objectStore('devices');
+ const op=action==='put'?store.put(value,deviceId):store[action](deviceId);
+ tx.oncomplete=()=>{db.close();resolve(op.result)};
+ tx.onabort=()=>{db.close();reject(tx.error)};
+ };
+ });
+}
+async function trustBrowser(){
+ const wrap=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ const iv=random(12);
+ const box=await crypto.subtle.encrypt({name:'AES-GCM',iv},wrap,enc.encode(token));
+ await deviceStore('put',{wrap,iv,box,key,salt});
+ trusted=true;
+ $('lock').textContent='取消信任并上锁';
+}
+$('trust').onchange=()=>{
+ $('risk').hidden=!$('trust').checked;
+ if($('trust').checked)$('remember').checked=false;
+};
+$('remember').onchange=()=>{if($('remember').checked){$('trust').checked=false;$('risk').hidden=true}};
+const cover=document.createElement('dialog');
+const resume=node(cover,'button','继续使用密码本',()=>{cover.close();touch()});
+node(cover,'button','取消信任并上锁',lock);
+document.body.append(cover);
+cover.oncancel=e=>e.preventDefault();
+async function start(){
+ if(window.top!==window.self){gate.hidden=true;say('请在独立页面打开密码本。');return}
+ gate.hidden=true;
+ let saved;
+ try{saved=await deviceStore('get')}catch{}
+ if(!saved){gate.hidden=false;return}
+ trusted=true;
+ $('lock').hidden=false;$('lock').textContent='取消信任并上锁';
+ await run(async()=>{
+ token=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:saved.iv},saved.wrap,saved.box));
+ const row=await loadVault();
+ if(!row||row.salt!==pack(saved.salt))throw Error('密码本已变更，请取消信任后用当前主密码解锁。');
+ key=saved.key;salt=saved.salt;await read(row);show();touch();
+ return '已自动解锁 · 仅信任此浏览器';
+ });
+}
+start();
+const tabs=typeof BroadcastChannel==='function'?new BroadcastChannel('vault-lock-v1'):null;
+if(tabs)tabs.onmessage=()=>location.reload();
 

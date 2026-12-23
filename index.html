@@ -101,10 +101,23 @@
             </div>
           </article>
           <article class="tool-card" data-category="personal">
-            <div class="card-visual" style="background:#c6e8da;display:grid;place-items:center;min-height:180px"><i data-lucide="key-round" style="width:84px;height:84px"></i></div>
+            <div class="card-visual" style="background:linear-gradient(125deg,#e5e9fc,#e2f3f2);display:grid;place-items:center">
+<svg aria-hidden="true" viewBox="0 0 420 210" style="width:100%;height:100%;position:absolute">
+<defs><filter id="soft" x="-40%" y="-60%" width="180%" height="240%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#274974" flood-opacity=".17"/></filter></defs>
+<g filter="url(#soft)"><g transform="rotate(-6 210 105)">
+<rect x="76" y="46" width="245" height="123" rx="17" fill="#fff"/>
+<circle cx="99" cy="64" r="4" fill="#f18a71"/><circle cx="112" cy="64" r="4" fill="#f5d084"/><circle cx="125" cy="64" r="4" fill="#91d4c1"/>
+<path d="M96 86h86" stroke="#b7cbd5" stroke-width="7" stroke-linecap="round"/>
+<rect x="94" y="103" width="206" height="42" rx="10" fill="#edf3f8"/>
+<path d="M114 124h125" stroke="#435b77" stroke-width="10" stroke-linecap="round" stroke-dasharray=".1 17"/>
+</g><g transform="rotate(9 300 119)"><rect x="274" y="63" width="52" height="75" rx="26" stroke="#36516b" stroke-width="13" fill="none"/>
+<rect x="254" y="99" width="92" height="75" rx="18" fill="#197481"/>
+<circle cx="300" cy="130" r="10" fill="#baf1de"/><path d="M300 130v18" stroke="#baf1de" stroke-width="10" stroke-linecap="round"/></g></g>
+<path fill="#f18a71" d="M67 37q0 14 14 14-14 0-14 14 0-14-14-14 14 0 14-14"/><path fill="#fff" d="M353 45q0 22 22 22-22 0-22 22 0-22-22-22 22 0 22-22"/>
+</svg></div>
             <div class="card-body"><div class="card-meta"><span>个人工具</span><span>加密同步</span></div>
             <h3>密码本</h3><p>按平台或账号查找，随手复制，记下各站的密码要求。</p>
-            <div class="card-footer"><a class="text-action" target="_blank" rel="noopener noreferrer" href="vault.html">打开密码本 ↗</a></div></div>
+            <div class="card-footer"><a class="text-action" target="_blank" rel="noopener noreferrer" href="vault.html">打开密码本 <i data-lucide="arrow-up-right"></i></a></div></div>
           </article>
         </div>
       </section>
@@ -131,7 +144,7 @@
       <p class="modal-note">当前是我的本地工作流，暂不提供公开安装包。</p>
     </dialog>
 
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@1.95.0/dist/umd/lucide.min.js" crossorigin="anonymous" integrity="sha384-oINu2AlooTllGDfu0NBfLUgN+3kkhH+UlpTNTCiYIoaKo9rYLUihwtplsmPCu92r"></script>
     <script src="app.js"></script>
   </body>
 </html>
