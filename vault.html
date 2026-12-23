@@ -9,10 +9,17 @@
 <p id="msg" role="status"></p>
 <form id="gate" autocomplete="off">
 <p>私有仓库　gankshay / personal-vault</p>
-<label>GitHub 精细授权令牌（仅在内存中使用）<input id="pass" type="password" required></label>
-<label>独立主密码<input id="master" type="password" minlength="12" required></label>
-<p>请使用仅限此仓库的读写令牌。首次使用会创建密码本。主密码至少 12 位，遗失后无法恢复。</p>
-<button class="primary">连接并解锁</button></form>
+<div id="connect"><label>GitHub 精细授权令牌<input id="pass" type="password" required></label>
+<label><input type="checkbox" style="width:auto" id="remember"> 在此浏览器加密保存令牌（仅限个人设备）</label></div>
+<label>主密码<input id="master" type="password" minlength="10" required></label>
+<p>请使用仅限此仓库的读写令牌。首次使用会创建密码本。主密码至少 10 位，遗失后无法恢复。</p>
+<button class="primary">连接并解锁</button>
+<button type="button" id="forget" hidden>忘记此设备并重新输入令牌</button>
+<details style="margin-top:16px"><summary>修改已有主密码</summary>
+<p>上方填写原主密码。修改后，其他设备需重新输入令牌。Git 历史中的旧密文仍可用旧密码解密。</p>
+<label>新主密码<input id="newpw" type="password" minlength="10"></label>
+<label>再输入一次<input id="repeat" type="password" minlength="10"></label>
+<button type="button" id="change">验证并更换主密码</button></details></form>
 <section id="panel" hidden>
 <nav><input id="search" placeholder="搜索平台或账号" aria-label="搜索平台或账号" autocomplete="off"><button id="add" class="primary">＋ 新增</button></nav>
 <div id="list"></div></section>
@@ -22,5 +29,5 @@
 <label>密码<input id="secret" type="password" required></label>
 <label>密码格式要求（选填）<input id="rule" placeholder="例如 8～20 位，须含数字和大写字母"></label>
 <button class="primary">保存并同步</button> <button type="button" id="cancel">取消</button></form>
-<script src="vault.js"></script></html>
+<script src="vault.js?v=2"></script></html>
 

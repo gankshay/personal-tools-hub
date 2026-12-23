@@ -37,7 +37,7 @@ async function run(fn){
  if(busy)return;
  busy=true;say('正在同步…');
  document.querySelectorAll('form input,form button').forEach(x=>x.disabled=true);
- try{await fn();say('已同步')}catch(e){say(e.constructor===Error?e.message:'同步未确认，请检查网络并重新解锁。')}
+ try{say(await fn()||'已同步')}catch(e){say(e.constructor===Error?e.message:'同步未确认，请检查网络并重新解锁。')}
  finally{busy=false;document.querySelectorAll('form input,form button').forEach(x=>x.disabled=false)}
 }
 
@@ -48,7 +48,7 @@ async function save(next){
  if(content.length>1000000)throw Error('密码本超过 1 MB，未提交。');
  await checkRepo();
  const result=await request(table,'PUT',{message:'Update encrypted vault',content:pack(content),...(rev?{sha:rev}:{})});
- rev=result.content.sha;items=next;show();
+ rev=result.content.sha;items=next;if(gate.hidden)show();
 }
 async function read(row){
  try{
@@ -56,19 +56,59 @@ async function read(row){
  items=JSON.parse(new TextDecoder().decode(plain));rev=row.rev;
  }catch{throw Error('主密码不正确或数据损坏，未覆盖云端记录。')}
 }
-gate.onsubmit=e=>{
- e.preventDefault();run(async()=>{
- token=null;rev=0;
- token=$('pass').value.trim();
- if(!token.startsWith('github_pat_'))throw Error('请使用 GitHub 精细授权令牌。'); const row=await loadVault();
- if(!row && ($('master').value===$('pass').value || !confirm('首次创建，请确认已单独记好主密码，且与访问令牌不同。')))throw Error('请使用独立主密码并确认创建。');
- salt=row?unpack(row.salt):random(16);
- const material=await crypto.subtle.importKey('raw',enc.encode($('master').value),'PBKDF2',false,['deriveKey']);
- key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
- if(row)await read(row);else await save([]);
- gate.reset();gate.hidden=true;$('lock').hidden=false;touch();show();
- });
+const deviceId='personal-vault.device.v1';
+let device;
+try{device=localStorage.getItem(deviceId)}catch{}
+$('connect').hidden=!!device;
+$('pass').required=!device;
+$('forget').hidden=!device;
+$('forget').onclick=()=>{
+ try{localStorage.removeItem(deviceId);lock()}catch{say('请在浏览器中清除此站点数据。')}
 };
+async function derive(password,s){
+ const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function rememberToken(password){
+ const s=random(16),iv=random(12);
+ const box=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(deviceId)},await derive(password,s),enc.encode(token));
+ localStorage.setItem(deviceId,JSON.stringify([pack(s),pack(iv),pack(new Uint8Array(box))]));
+}
+async function recover(password){
+ try{
+ const [s,iv,box]=JSON.parse(device).map(unpack);
+ return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:enc.encode(deviceId)},await derive(password,s),box));
+ }catch{throw Error('主密码不正确或设备数据损坏，可忘记此设备后重新输入令牌。')}
+}
+$('change').onclick=()=>{if(gate.reportValidity())unlock(true)};
+gate.onsubmit=e=>{e.preventDefault();unlock(false)};
+function unlock(change){
+ run(async()=>{
+ const password=$('master').value,next=$('newpw').value;
+ if(change && (Array.from(next).length<10||next!==$('repeat').value||next===password))throw Error('请两次输入相同的新密码，至少 10 位且与原密码不同。');
+ if(!change && (next||$('repeat').value))throw Error('修改密码请点击下方「验证并更换主密码」。');
+ rev=0;
+ token=device?await recover(password):$('pass').value.trim();
+ if(!token.startsWith('github_pat_'))throw Error('请使用 GitHub 精细授权令牌。');
+ if(password===token||next===token)throw Error('主密码不能与令牌相同。');
+ const row=await loadVault();
+ if(!row && (change||device||!confirm('首次创建，请确认已单独记好主密码。')))throw Error('未创建新密码本，请检查仓库。');
+ salt=row?unpack(row.salt):random(16);
+ key=await derive(password,salt);
+ if(row)await read(row);else await save([]);
+ if(change){
+ if(!confirm('确认用新主密码重新加密全部记录？请先记好新密码。'))throw Error('已取消修改。');
+ salt=random(16);key=await derive(next,salt);
+ await save(items);
+ }
+ let warning='';
+ if(device&&change||!device&&$('remember').checked){
+ try{await rememberToken(change?next:password)}catch{warning='已同步，但浏览器未能保存新令牌。下次请重新输入令牌。'}
+ }
+ gate.reset();gate.hidden=true;$('lock').hidden=false;touch();show();
+ return warning || (change?'主密码已更换':'已同步');
+ });
+}
 function show(){editor.reset();editor.hidden=true;panel.hidden=false;render()}
 function edit(i){
  if(busy)return;
